@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Carte interactive des villes stables à gauche ElectionScope</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+body{
+font-family: Arial;
+margin:0;
+padding:0;
+}
+
+h2{
+text-align:center;
+}
+
+#map{
+height:90vh;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Carte interactive des villes stables à gauche ElectionScope</h2>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+// création de la carte
+var franceBounds = [
+[41.0,-5.5],   // sud-ouest
+[51.5,9.5]     // nord-est
+];
+
+var map = L.map('map', {
+maxBounds: franceBounds,
+maxBoundsViscosity: 1.0
+}).setView([46.6,2.4],6);
+
+// fond de carte
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+attribution:'© OpenStreetMap'
+}).addTo(map);
+
+
+// liste des villes
+var villes = [
+
+["Bagnolet",48.869,2.418],
+["Lognes",48.839,2.629],
+["Mitry-Mory",48.983,2.616],
+["Pontault-Combault",48.799,2.607],
+["Les Mureaux",48.990,1.910],
+["Limay",48.995,1.740],
+["Trappes",48.775,2.008],
+["Grigny",48.654,2.384],
+["Les Ulis",48.682,2.169],
+["Sainte-Geneviève-des-Bois",48.646,2.334],
+["Bagneux",48.795,2.307],
+["Gennevilliers",48.933,2.300],
+["Malakoff",48.817,2.294],
+["Nanterre",48.892,2.206],
+["Clichy-sous-Bois",48.910,2.545],
+["La Courneuve",48.930,2.396],
+["Le Pré-Saint-Gervais",48.885,2.404],
+["Montreuil",48.864,2.443],
+["Pantin",48.895,2.401],
+["Pierrefitte-sur-Seine",48.966,2.361],
+["Romainville",48.885,2.436],
+["Saint-Denis",48.936,2.357],
+["Stains",48.955,2.382],
+["Tremblay-en-France",48.986,2.568],
+["Villetaneuse",48.959,2.341],
+["Alfortville",48.805,2.425],
+["Arcueil",48.807,2.336],
+["Bonneuil-sur-Marne",48.769,2.481],
+["Cachan",48.791,2.334],
+["Chevilly-Larue",48.768,2.353],
+["Créteil",48.790,2.455],
+["Fontenay-sous-Bois",48.850,2.480],
+["Fresnes",48.756,2.322],
+["Gentilly",48.814,2.341],
+["Ivry-sur-Seine",48.813,2.388],
+["Orly",48.744,2.402],
+["Vitry-sur-Seine",48.787,2.404],
+["Bezons",48.926,2.212],
+["Montigny-lès-Cormeilles",48.996,2.200],
+["Villiers-le-Bel",49.010,2.398],
+["Nogent-le-Rotrou",48.321,0.821],
+["Issoudun",46.948,1.994],
+["Châlette-sur-Loing",48.016,2.735],
+["Saint-Jean-de-la-Ruelle",47.913,1.874],
+["Chenôve",47.291,5.004],
+["Audincourt",47.483,6.841],
+["Besançon",47.237,6.024],
+["Héricourt",47.574,6.761],
+["Le Creusot",46.807,4.416],
+["Mondeville",49.174,-0.313],
+["Cherbourg-en-Cotentin",49.639,-1.616],
+["Canteleu",49.440,1.020],
+["Elbeuf",49.286,1.002],
+["Le Grand-Quevilly",49.405,1.051],
+["Le Petit-Quevilly",49.413,1.061],
+["Maromme",49.482,1.043],
+["Oissel",49.345,1.095],
+["Saint-Étienne-du-Rouvray",49.379,1.107],
+["Armentières",50.686,2.881],
+["Coudekerque-Branche",51.022,2.394],
+["Denain",50.329,3.394],
+["Grande-Synthe",51.015,2.303],
+["Lille",50.629,3.057],
+["Mons-en-Barœul",50.642,3.108],
+["Raismes",50.390,3.483],
+["Ronchin",50.605,3.075],
+["Villeneuve-d'Ascq",50.623,3.147],
+["Wattrelos",50.702,3.218],
+["Creil",49.263,2.473],
+["Montataire",49.259,2.437],
+["Avion",50.412,2.830],
+["Carvin",50.492,2.958],
+["Harnes",50.445,2.905],
+["Lens",50.432,2.833],
+["Liévin",50.422,2.779],
+["Méricourt",50.404,2.862],
+["Nœux-les-Mines",50.483,2.669],
+["Outreau",50.705,1.589],
+["Couëron",47.215,-1.721],
+["Rezé",47.190,-1.549],
+["Saint-Herblain",47.217,-1.651],
+["Saint-Nazaire",47.273,-2.213],
+["Mayenne",48.304,-0.614],
+["Allonnes",47.969,0.159],
+["Le Mans",48.006,0.199],
+["Ploufragan",48.490,-2.794],
+["Rennes",48.117,-1.677],
+["Hennebont",47.804,-3.278],
+["Lanester",47.764,-3.339],
+["La Rochelle",46.160,-1.151],
+["Bègles",44.809,-0.553],
+["Cenon",44.856,-0.530],
+["Lormont",44.875,-0.520],
+["Mérignac",44.837,-0.645],
+["Saint-Paul-lès-Dax",43.728,-1.051],
+["Poitiers",46.580,0.340],
+["Saint-Junien",45.888,0.902],
+["Foix",42.965,1.607],
+["Limoux",43.056,2.220],
+["Colomiers",43.612,1.334],
+["Ramonville-Saint-Agne",43.546,1.475],
+["Auch",43.645,0.586],
+["Frontignan",43.448,3.755],
+["Montpellier",43.611,3.877],
+["Figeac",44.608,2.032],
+["Yzeure",46.567,3.354],
+["Aurillac",44.926,2.441],
+["Échirolles",45.146,5.716],
+["Le Pont-de-Claix",45.123,5.697],
+["Saint-Martin-d'Hères",45.167,5.765],
+["Clermont-Ferrand",45.777,3.087],
+["Thiers",45.857,3.547],
+["Givors",45.585,4.770],
+["Vaulx-en-Velin",45.781,4.929],
+["Vénissieux",45.697,4.885],
+["Villeurbanne",45.766,4.880],
+["Annemasse",46.194,6.237],
+["Berre-l'Étang",43.478,5.171],
+["Istres",43.513,4.987],
+["Martigues",43.404,5.055],
+["Port-de-Bouc",43.405,4.980],
+["Septèmes-les-Vallons",43.398,5.365]
+
+];
+
+
+// ajout des marqueurs
+for(var i=0;i<villes.length;i++){
+
+var ville=villes[i];
+
+L.circleMarker([ville[1],ville[2]],{
+radius:8,
+fillColor:"#F70505",
+color:"#F70505",
+weight:1,
+opacity:1,
+fillOpacity:0.9
+})
+.addTo(map)
+.bindPopup("<b>"+ville[0]+"</b>");
+
+}
+
+</script>
+
+</body>
+</html>
